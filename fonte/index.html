@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Anilha: treinos de hipertrofia</title>
+<meta name="claude:search" content="Aplicativo de treino de musculação para hipertrofia, em português. A pessoa toca nos músculos de um mapa do corpo, combina grupos como ombro e peito, e recebe um treino com séries, repetições, descanso e ilustrações animadas de cada exercício. Tem biblioteca de exercícios com links de vídeo, divisões semanais, cronômetro de descanso e registro de cargas. Visual vermelho e branco com desenhos a traço. Também: app fitness, ficha de academia, montador de treino.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190c0d);--ink:light-dark(#1d1112,#fbeeeb);--dim:light-dark(#6a5557,#c9aeac);--line:light-dark(#e6d8d6,#472a2b);--soft:light-dark(#fbf1ee,#291415);--red:light-dark(#c4151c,#a01218);--link:light-dark(#b01118,#ff9d94);--sun:#ffd21f;--on:#1d1112}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:96px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:23px}
+p{margin:0;max-width:68ch}
+a{color:var(--link)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--on)}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px;font-size:16px}
+.main{background:var(--red);color:#fff;border-color:var(--red)}
+textarea{width:100%;font:14px/1.4 monospace;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.dim{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field{background:var(--red);color:#fff}
+.field :focus-visible{outline-color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 30px/1 "Big Shoulders Display","Arial Narrow",sans-serif}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;flex:none}
+nav a[aria-current]{background:#fff;color:#a01218}
+
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);padding-block:16px 40px;align-items:center}
+.map{display:flex;justify-content:center;gap:6px}
+.map figure{margin:0;flex:1;max-width:300px}
+.map svg{display:block;width:100%;height:auto;max-height:640px}
+.map figcaption{text-align:center;font-size:14px;margin-top:4px}
+.map path{fill:#e9807b;stroke:#7d0b10;stroke-width:2.5}
+.map path[data-g]{fill:#ffe8e2;cursor:pointer}
+.map path[data-g]:hover{fill:#fff6b8}
+.map path.on{fill:var(--sun)}
+.ctl{display:grid;gap:18px}
+.ctl h3,.lbl{font:600 15px/1.3 Barlow,sans-serif;margin-bottom:8px}
+.chip{background:transparent;border-color:#ffffff8c;color:#fff;padding:6px 13px}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--on)}
+.combo{border:0;background:#0000002e;color:#fff;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opts label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.opts select{background:#fff;color:var(--on);border:0;color-scheme:light}
+
+.sec{padding-block:clamp(28px,4vw,52px)}
+.head{display:grid;gap:12px;margin-bottom:22px}
+.nums{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:17px}
+.nums b{font:800 30px/1 "Big Shoulders Display","Arial Narrow",sans-serif;margin-right:5px}
+.item{display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,440px);gap:6px 26px;padding-block:20px;border-top:1px solid var(--line);align-items:start}
+.fig{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#fff;border-radius:10px;border:1px solid var(--line);padding:0}
+.fig img{display:block;width:200%;max-width:none;height:100%;object-fit:cover}
+.mv img{animation:mv 2s step-end infinite}
+.stop img{animation-play-state:paused}
+@keyframes mv{0%{transform:none}50%{transform:translateX(-50%)}}
+.item .nm{background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.item .nm:hover{text-decoration-color:currentColor}
+.dose{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:12px 0}
+.dose label{display:grid;gap:3px;font-size:14px;color:var(--dim)}
+.dose input,.dose select{color:var(--ink);font-weight:600}
+.dose input.r{width:128px}
+.step{display:flex}.step button{width:44px;padding:0;font-size:20px}.step output{min-width:36px;text-align:center;align-self:center;font:800 28px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:var(--ink)}
+.sm button{font-size:14px;padding:6px 11px}
+.sets{display:grid;gap:6px;margin:14px 0;max-width:460px}
+.set{display:grid;grid-template-columns:26px 1fr 1fr 96px;gap:8px;align-items:center}
+.set>b{font:800 22px/1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.set label{position:relative}.set input{width:100%;padding-right:42px}
+.set label span{position:absolute;right:10px;top:11px;font-size:14px;color:var(--dim);pointer-events:none}
+.set.ok button{background:var(--sun);border-color:var(--sun);color:var(--on)}
+.set.ok input{background:var(--soft)}
+.empty{background:var(--soft);border-radius:12px;padding:28px;display:grid;gap:12px;justify-items:start}
+
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 16px}
+.card{border:0;background:none;padding:0;text-align:left;display:grid;gap:8px;align-content:start;font-weight:400}
+.card b{display:block;font-weight:700;line-height:1.25}
+.card small{font-size:14px;color:var(--dim)}
+.card:hover .fig{border-color:var(--red)}
+.card:hover img,.card:focus-visible img{animation:mv 1.6s step-end infinite}
+.filt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0 26px}
+
+.split{border-top:1px solid var(--line);padding-block:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 36px}
+.split .big{font:800 56px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:var(--link)}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 12px}
+.day>b:first-child{font:800 24px/1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.day.hoje{background:var(--sun);color:var(--on)}.day.hoje .dim{color:#4c3a10}.day.hoje button{background:var(--on);color:#fff;border-color:var(--on)}
+
+.vol{display:grid;gap:9px;margin-block:18px 40px}
+.vol div.v{display:grid;grid-template-columns:minmax(96px,170px) minmax(0,1fr) 44px;gap:12px;align-items:center}
+.bar{height:20px;border-radius:4px;background:linear-gradient(90deg,var(--soft) 40%,light-dark(#ffe98f,#5c4a10) 40% 80%,var(--soft) 80%);overflow:hidden}
+.bar i{display:block;height:10px;margin-top:5px;background:var(--red);border-radius:0 4px 4px 0}
+.vol .v b{text-align:right}
+details{border-top:1px solid var(--line);padding-block:6px}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+details ul{margin:0 0 10px;padding-left:20px}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#1d1112b8}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;padding:22px}
+.det ol{padding-left:22px;margin:0;display:grid;gap:6px}
+.det .txt{display:grid;gap:14px;align-content:start}
+.err{background:var(--soft);border-radius:8px;padding:10px 14px}
+.links{display:grid;gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;font-weight:700;text-decoration:none;text-align:center;padding:6px 14px;border:1px solid var(--line)}
+.links a:first-child{background:var(--red);color:#fff;border-color:var(--red)}
+.close{position:sticky;top:0;display:flex;justify-content:flex-end;height:0;z-index:2}
+.close button{margin:10px;height:44px}
+.pad{padding:22px;display:grid;gap:14px}
+
+#bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--sun);color:var(--on)}
+#bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:10px}
+#bar button{background:transparent;border-color:#1d111270;color:var(--on)}
+#bar .fin{background:var(--on);color:#fff;margin-left:auto}
+#clock{font:800 34px/1 "Big Shoulders Display","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;min-width:74px}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+footer{border-top:1px solid var(--line);padding-block:26px;font-size:14px;color:var(--dim)}
+footer .wrap{display:grid;gap:10px}
+.more .dose:first-child,.more .sets:first-child{margin-top:0}
+@media(max-width:940px){.item{grid-template-columns:176px minmax(0,1fr)}.item .fig{grid-row:span 2}.item .more{grid-column:2}.item .more>:first-child{margin-top:8px}}
+@media(max-width:640px){.pick,.det,.split{grid-template-columns:minmax(0,1fr)}.map svg{max-height:380px}.map figure{max-width:180px}.item{grid-template-columns:112px minmax(0,1fr);gap:6px 14px}.item .fig{grid-row:auto}.item .more{grid-column:1/-1}.filt{grid-template-columns:1fr 1fr}.filt input{grid-column:1/-1}.lib{grid-template-columns:1fr 1fr}.det .fig{max-width:300px;margin:auto}.set{grid-template-columns:20px 1fr 1fr 84px}.ctl{order:0}}
+@media(prefers-reduced-motion:reduce){.mv img,.card:hover img,.card:focus-visible img{animation:none}.det .fig{aspect-ratio:2}.det .fig img{width:100%}#pause{display:none}}
+</style>
+</head>
+<body>
+<header class="field"><div class="wrap">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ffd21f"/><circle cx="17" cy="17" r="11.5" fill="none" stroke="#1d1112" stroke-width="2"/><circle cx="17" cy="17" r="3.6" fill="#1d1112"/></svg>Anilha</div>
+  <nav aria-label="Seções"><a href="#treino">Treino</a><a href="#exercicios">Exercícios</a><a href="#semana">Semana</a><a href="#historico">Histórico</a></nav>
+</div></header>
+
+<main>
+<section id="v-treino">
+  <div class="field"><div class="wrap pick">
+    <div class="map" id="map"></div>
+    <div class="ctl">
+      <h1>Toque nos músculos e o treino se monta</h1>
+      <div><div class="lbl" id="l-g">Grupos musculares (escolha um ou combine vários)</div><div class="row" id="groups" role="group" aria-labelledby="l-g"></div></div>
+      <div><div class="lbl">Combinações prontas</div><div class="row" id="combos"></div></div>
+      <div class="opts">
+        <label>Nível<select id="level"><option value="0">Iniciante</option><option value="1">Intermediário</option><option value="2">Avançado</option></select></label>
+        <label>Duração<select id="dur"><option value="0">Curta</option><option value="1">Padrão</option><option value="2">Longa</option></select></label>
+        <label>Ordem ao combinar<select id="mode"><option value="b">Um grupo por vez</option><option value="a">Alternar os grupos</option></select></label>
+      </div>
+      <div><div class="lbl" id="l-e">Equipamento disponível</div><div class="row" id="equip" role="group" aria-labelledby="l-e"></div></div>
+    </div>
+  </div></div>
+  <div class="wrap sec" id="plan"></div>
+</section>
+
+<section id="v-exercicios" hidden><div class="wrap sec">
+  <h1>Biblioteca de exercícios</h1>
+  <div class="filt"><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar exercício"><select id="fg" aria-label="Filtrar por músculo"></select><select id="fe" aria-label="Filtrar por equipamento"></select></div>
+  <p class="dim" id="count" style="margin-bottom:16px" aria-live="polite"></p>
+  <div class="lib" id="lib"></div>
+</div></section>
+
+<section id="v-semana" hidden><div class="wrap sec">
+  <h1>Divisões para a semana</h1>
+  <p style="margin:12px 0 28px">Para hipertrofia, a faixa mais usada é de 10 a 20 séries semanais por músculo, de preferência em dois dias ou mais. Escolha a divisão pelos dias que você consegue cumprir de verdade.</p>
+  <div id="splits"></div>
+</div></section>
+
+<section id="v-historico" hidden><div class="wrap sec" id="hist"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Conteúdo educativo, que não substitui a avaliação de médico ou de profissional de educação física. Pare se sentir dor aguda, tontura ou falta de ar fora do normal.</p>
+  <p>Ilustrações dos exercícios: <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a>, alinhadas e unidas em dois quadros. As roscas de punho foram desenhadas para este app, sob a mesma licença. Mapa muscular: react-native-body-highlighter, licença MIT, © 2022 ELABBASSI Hicham.</p>
+</div></footer>
+
+<div id="bar" hidden><div class="wrap"><span id="clock">0:00</span><span id="barmsg"></span><button data-a="rest+">+15 s</button><button data-a="restx">Pular descanso</button><button class="fin" data-a="finish">Concluir treino</button></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+
+<script src="corpo.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
